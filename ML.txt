@@ -1,0 +1,433 @@
+    ======================================================================
+    EXPERIMENT 1
+    ======================================================================
+
+    AIM
+    To demonstrate NumPy and Scikit-learn libraries.
+
+    PROGRAM
+    import numpy as np
+    from sklearn.model_selection import train_test_split
+    from sklearn.linear_model import LinearRegression
+    from sklearn.metrics import mean_squared_error
+
+    a = np.array([1, 2, 3, 4, 5])
+    print("Array:", a)
+    print("Mean:", np.mean(a))
+    print("Sum:", np.sum(a))
+    print("Maximum:", np.max(a))
+    print("Minimum:", np.min(a))
+    X = a.reshape(-1, 1)
+    y = np.array([10, 20, 30, 40, 50])
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.2, random_state=42)
+    model = LinearRegression()
+    model.fit(X_train, y_train)
+    y_pred = model.predict(X_test)
+    print("Actual:", y_test)
+    print("Predicted:", y_pred.round(2))
+    print("MSE:", round(mean_squared_error(y_test, y_pred), 2))
+
+    OUTPUT
+    Array: [1 2 3 4 5]
+    Mean: 3.0
+    Sum: 15
+    Maximum: 5
+    Minimum: 1
+    Actual: [20]
+    Predicted: [20.]
+    MSE: 0.0
+
+
+    ======================================================================
+    EXPERIMENT 2(a)
+    ======================================================================
+
+    AIM
+    To implement simple linear regression using ordinary least squares from scratch.
+
+    PROGRAM
+    import numpy as np
+    import matplotlib.pyplot as plt
+
+    x = np.array([1, 2, 3, 4, 5])
+    y = np.array([2, 4, 6, 8, 10])
+    m = np.sum((x-x.mean())*(y-y.mean())) / np.sum((x-x.mean())**2)
+    c = y.mean() - m*x.mean()
+    y_pred = m*x + c
+    print("Slope:", m)
+    print("Intercept:", c)
+    print("Predicted:", y_pred)
+    print("MSE:", np.mean((y-y_pred)**2))
+    plt.scatter(x, y, label="Actual")
+    plt.plot(x, y_pred, label="Regression line")
+    plt.xlabel("X")
+    plt.ylabel("Y")
+    plt.legend()
+    plt.show()
+
+    OUTPUT
+    Slope: 2.0
+    Intercept: 0.0
+    Predicted: [ 2.  4.  6.  8. 10.]
+    MSE: 0.0
+
+    ======================================================================
+    EXPERIMENT 2(b)
+    ======================================================================
+
+    AIM
+    To implement multiple linear regression using OLS library functions.
+
+    PROGRAM
+    import numpy as np
+    from sklearn.model_selection import train_test_split
+    from sklearn.metrics import mean_squared_error, r2_score
+    from sklearn.linear_model import LinearRegression
+
+    X = np.array([[1, 2], [2, 1], [3, 4], [4, 2],
+                  [5, 5], [6, 3], [7, 6], [8, 4],
+                  [9, 7], [10, 5]])
+    y = 2*X[:, 0] + 3*X[:, 1] + 5
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, random_state=42)
+    model = LinearRegression()
+    model.fit(X_train, y_train)
+    y_pred = model.predict(X_test)
+    print("Actual:", y_test)
+    print("Predicted:", y_pred.round(2))
+    print("MSE:", round(mean_squared_error(y_test, y_pred), 2))
+    print("R2:", round(r2_score(y_test, y_pred), 2))
+    print("Coefficients:", model.coef_.round(2))
+    print("Intercept:", round(model.intercept_, 2))
+
+    OUTPUT
+    Actual: [44 12 26]
+    Predicted: [44. 12. 26.]
+    MSE: 0.0
+    R2: 1.0
+    Coefficients: [2. 3.]
+    Intercept: 5.0
+
+    ======================================================================
+    EXPERIMENT 3
+    ======================================================================
+
+    AIM
+    To implement a binary classifier using logistic regression.
+
+        PROGRAM
+    import numpy as np
+    from sklearn.model_selection import train_test_split
+    from sklearn.metrics import accuracy_score, confusion_matrix
+    from sklearn.linear_model import LogisticRegression
+
+    X = np.array([[1], [2], [3], [4], [5], [6],
+                  [7], [8], [9], [10], [11], [12]])
+    y = np.array([0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1])
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, random_state=42, stratify=y)
+    model = LogisticRegression()
+    model.fit(X_train, y_train)
+    y_pred = model.predict(X_test)
+    print("Actual:", y_test)
+    print("Predicted:", y_pred)
+    print("Accuracy:", accuracy_score(y_test, y_pred))
+    print("Confusion matrix:\n", confusion_matrix(y_test, y_pred))
+
+    OUTPUT
+    Actual: [1 1 0 0]
+    Predicted: [1 1 0 0]
+    Accuracy: 1.0
+    Confusion matrix:
+     [[2 0]
+     [0 2]]
+
+    ======================================================================
+    EXPERIMENT 4
+    ======================================================================
+
+    AIM
+    To implement classification using K-nearest neighbors (KNN).
+
+   
+    PROGRAM
+    import numpy as np
+    from sklearn.model_selection import train_test_split
+    from sklearn.metrics import accuracy_score, confusion_matrix
+    from sklearn.neighbors import KNeighborsClassifier
+
+    X = np.array([[1], [2], [3], [4], [5], [6],
+                  [7], [8], [9], [10], [11], [12]])
+    y = np.array([0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1])
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, random_state=42, stratify=y)
+    model = KNeighborsClassifier(n_neighbors=3)
+    model.fit(X_train, y_train)
+    y_pred = model.predict(X_test)
+    print("Actual:", y_test)
+    print("Predicted:", y_pred)
+    print("Accuracy:", accuracy_score(y_test, y_pred))
+    print("Confusion matrix:\n", confusion_matrix(y_test, y_pred))
+
+    OUTPUT
+    Actual: [1 1 0 0]
+    Predicted: [1 1 0 0]
+    Accuracy: 1.0
+    Confusion matrix:
+     [[2 0]
+     [0 2]]
+
+ 
+    ======================================================================
+    EXPERIMENT 5
+    ======================================================================
+
+    AIM
+    To implement KNN regression.
+
+       PROGRAM
+    import numpy as np
+    from sklearn.model_selection import train_test_split
+    from sklearn.metrics import mean_squared_error, r2_score
+    from sklearn.neighbors import KNeighborsRegressor
+
+    X = np.array([[1, 2], [2, 1], [3, 4], [4, 2],
+                  [5, 5], [6, 3], [7, 6], [8, 4],
+                  [9, 7], [10, 5]])
+    y = 2*X[:, 0] + 3*X[:, 1] + 5
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, random_state=42)
+    model = KNeighborsRegressor(n_neighbors=3)
+    model.fit(X_train, y_train)
+    y_pred = model.predict(X_test)
+    print("Actual:", y_test)
+    print("Predicted:", y_pred.round(2))
+    print("MSE:", round(mean_squared_error(y_test, y_pred), 2))
+    print("R2:", round(r2_score(y_test, y_pred), 2))
+
+    OUTPUT
+    Actual: [44 12 26]
+    Predicted: [36.67 18.33 27.33]
+    MSE: 31.89
+    R2: 0.81
+
+    ======================================================================
+    EXPERIMENT 6
+    ======================================================================
+
+    AIM
+    To implement Naive Bayes classification.
+
+       PROGRAM
+    import numpy as np
+    from sklearn.model_selection import train_test_split
+    from sklearn.metrics import accuracy_score, confusion_matrix
+    from sklearn.naive_bayes import GaussianNB
+
+    X = np.array([[1], [2], [3], [4], [5], [6],
+                  [7], [8], [9], [10], [11], [12]])
+    y = np.array([0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1])
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, random_state=42, stratify=y)
+    model = GaussianNB()
+    model.fit(X_train, y_train)
+    y_pred = model.predict(X_test)
+    print("Actual:", y_test)
+    print("Predicted:", y_pred)
+    print("Accuracy:", accuracy_score(y_test, y_pred))
+    print("Confusion matrix:\n", confusion_matrix(y_test, y_pred))
+
+    OUTPUT
+    Actual: [1 1 0 0]
+    Predicted: [1 1 0 0]
+    Accuracy: 1.0
+    Confusion matrix:
+     [[2 0]
+     [0 2]]
+
+
+    ======================================================================
+    EXPERIMENT 7
+    ======================================================================
+
+    AIM
+    To implement a multi-class classifier using decision trees.
+
+    PROGRAM
+    import numpy as np
+    from sklearn.model_selection import train_test_split
+    from sklearn.metrics import accuracy_score, confusion_matrix
+    from sklearn.tree import DecisionTreeClassifier
+
+    X = np.array([[1], [2], [3], [4], [5], [6],
+                  [11], [12], [13], [14], [15], [16],
+                  [21], [22], [23], [24], [25], [26]])
+    y = np.repeat([0, 1, 2], 6)
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, random_state=42, stratify=y)
+    model = DecisionTreeClassifier(random_state=42)
+    model.fit(X_train, y_train)
+    y_pred = model.predict(X_test)
+    print("Actual:", y_test)
+    print("Predicted:", y_pred)
+    print("Accuracy:", accuracy_score(y_test, y_pred))
+    print("Confusion matrix:\n", confusion_matrix(y_test, y_pred))
+
+    OUTPUT
+    Actual: [1 2 0 2 0 1]
+    Predicted: [1 2 0 2 0 1]
+    Accuracy: 1.0
+    Confusion matrix:
+     [[2 0 0]
+     [0 2 0]
+     [0 0 2]]
+
+    ======================================================================
+    EXPERIMENT 8(a)
+    ======================================================================
+
+    AIM
+    To implement K-means clustering.
+
+    PROGRAM
+    import numpy as np
+    import matplotlib.pyplot as plt
+    from sklearn.cluster import KMeans
+
+    X = np.array([[1, 1], [1, 2], [2, 1], [8, 8], [8, 9], [9, 8]])
+    model = KMeans(n_clusters=2, random_state=42, n_init=10)
+    labels = model.fit_predict(X)
+    print("Clusters:", labels)
+    print("Centroids:\n", model.cluster_centers_.round(2))
+    plt.scatter(X[:, 0], X[:, 1], c=labels)
+    plt.scatter(model.cluster_centers_[:, 0], model.cluster_centers_[:, 1], marker='x')
+    plt.show()
+
+    OUTPUT
+    Clusters: [0 0 0 1 1 1]
+    Centroids:
+     [[1.33 1.33]
+     [8.33 8.33]]
+
+    ======================================================================
+    EXPERIMENT 8(b)
+    ======================================================================
+
+    AIM
+    To implement hierarchical clustering.
+
+  
+    PROGRAM
+    import numpy as np
+    import matplotlib.pyplot as plt
+    from sklearn.cluster import AgglomerativeClustering
+    from scipy.cluster.hierarchy import linkage, dendrogram
+
+    X = np.array([[1, 1], [1, 2], [2, 1], [8, 8], [8, 9], [9, 8]])
+    model = AgglomerativeClustering(n_clusters=2)
+    labels = model.fit_predict(X)
+    print("Clusters:", labels)
+    dendrogram(linkage(X, method='ward'))
+    plt.show()
+
+    OUTPUT
+    Clusters: [1 1 1 0 0 0]
+
+    ======================================================================
+    EXPERIMENT 9
+    ======================================================================
+
+    AIM
+    To implement SVM classification with K-fold cross validation.
+
+  
+    PROGRAM
+    import numpy as np
+    from sklearn.svm import SVC
+    from sklearn.model_selection import StratifiedKFold, cross_val_score
+
+    X = np.array([[1], [2], [3], [4], [5], [6],
+                  [7], [8], [9], [10], [11], [12]])
+    y = np.array([0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1])
+    model = SVC(kernel='linear')
+    kfold = StratifiedKFold(n_splits=3, shuffle=True, random_state=42)
+    scores = cross_val_score(model, X, y, cv=kfold, scoring='accuracy')
+    print("Fold accuracies:", scores)
+    print("Mean accuracy:", round(scores.mean(), 2))
+    model.fit(X, y)
+    print("Prediction for 10:", model.predict([[10]]))
+
+    OUTPUT
+    Fold accuracies: [1. 1. 1.]
+    Mean accuracy: 1.0
+    Prediction for 10: [1]
+
+
+    ======================================================================
+    EXPERIMENT 10
+    ======================================================================
+
+    AIM
+    To implement multi-layer feedforward neural network based estimation (regression).
+
+    PROGRAM
+    import numpy as np
+    from sklearn.model_selection import train_test_split
+    from sklearn.metrics import mean_squared_error, r2_score
+    from sklearn.neural_network import MLPRegressor
+
+    X = np.array([[1, 2], [2, 1], [3, 4], [4, 2],
+                  [5, 5], [6, 3], [7, 6], [8, 4],
+                  [9, 7], [10, 5]])
+    y = 2*X[:, 0] + 3*X[:, 1] + 5
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, random_state=42)
+    model = MLPRegressor(hidden_layer_sizes=(8, 4), solver="lbfgs", max_iter=2000, random_state=42)
+    model.fit(X_train, y_train)
+    y_pred = model.predict(X_test)
+    print("Actual:", y_test)
+    print("Predicted:", y_pred.round(2))
+    print("MSE:", round(mean_squared_error(y_test, y_pred), 2))
+    print("R2:", round(r2_score(y_test, y_pred), 2))
+
+    OUTPUT
+    Actual: [44 12 26]
+    Predicted: [44. 12. 26.]
+    MSE: 0.0
+    R2: 1.0
+
+    ======================================================================
+    EXPERIMENT 11
+    ======================================================================
+
+    AIM
+    To implement classification using a deep network.
+
+  
+    PROGRAM
+    import numpy as np
+    from sklearn.model_selection import train_test_split
+    from sklearn.metrics import accuracy_score, confusion_matrix
+    from sklearn.neural_network import MLPClassifier
+
+    X = np.array([[1], [2], [3], [4], [5], [6],
+                  [7], [8], [9], [10], [11], [12]])
+    y = np.array([0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1])
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, random_state=42, stratify=y)
+    model = MLPClassifier(hidden_layer_sizes=(8, 8, 4), solver="lbfgs", max_iter=2000, random_state=42)
+    model.fit(X_train, y_train)
+    y_pred = model.predict(X_test)
+    print("Actual:", y_test)
+    print("Predicted:", y_pred)
+    print("Accuracy:", accuracy_score(y_test, y_pred))
+    print("Confusion matrix:\n", confusion_matrix(y_test, y_pred))
+
+    OUTPUT
+    Actual: [1 1 0 0]
+    Predicted: [1 1 0 0]
+    Accuracy: 1.0
+    Confusion matrix:
+     [[2 0]
+     [0 2]]
